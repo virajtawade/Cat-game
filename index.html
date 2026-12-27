@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mystical Cat Puzzle!</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="game-container">
+
+    <!-- STEP 1: WELCOME SCREEN -->
+    <div id="screen-welcome" class="screen active">
+        <div class="bunting"></div>
+        <div class="welcome-title">
+            <h1>WELCOME!</h1>
+            <div class="welcome-subtitle">🐾 SWEET CAT PUZZLE 🐾</div>
+        </div>
+
+        <div class="cat-illustration">
+            <!-- Sweet waving kitten SVG -->
+            <svg viewBox="0 0 100 100">
+                <circle cx="50" cy="52" r="32" fill="#e8d8c8"/>
+                <path d="M28 28 L15 12 L36 20 Z" fill="#b09880"/>
+                <path d="M72 28 L85 12 L64 20 Z" fill="#b09880"/>
+                <path d="M30 26 L19 15 L35 21 Z" fill="#fca5a5"/>
+                <path d="M70 26 L81 15 L65 21 Z" fill="#fca5a5"/>
+                <circle cx="38" cy="45" r="5" fill="#1e1b4b"/>
+                <circle cx="62" cy="45" r="5" fill="#1e1b4b"/>
+                <circle cx="36" cy="43" r="1.5" fill="#fff"/>
+                <circle cx="60" cy="43" r="1.5" fill="#fff"/>
+                <polygon points="50,52 46,48 54,48" fill="#f43f5e"/>
+                <path d="M46 54 Q50 58 54 54" stroke="#1e1b4b" stroke-width="2" fill="none"/>
+                <ellipse cx="28" cy="50" r="4" fill="#fbcfe8" opacity="0.6"/>
+                <ellipse cx="72" cy="50" r="4" fill="#fbcfe8" opacity="0.6"/>
+                <path d="M12 45 L24 47 M10 51 L23 51 M12 57 L24 55" stroke="#1e1b4b" stroke-width="1.5"/>
+                <path d="M88 45 L76 47 M90 51 L77 51 M88 57 L76 55" stroke="#1e1b4b" stroke-width="1.5"/>
+                <path d="M20 75 Q15 65 20 58" stroke="#e8d8c8" stroke-width="8" stroke-linecap="round" fill="none"/>
+                <path d="M80 75 Q85 65 80 58" stroke="#e8d8c8" stroke-width="8" stroke-linecap="round" fill="none"/>
+                <!-- Heart paws -->
+                <circle cx="43" cy="62" r="7" fill="#fbcfe8"/>
+                <circle cx="57" cy="62" r="7" fill="#fbcfe8"/>
+                <circle cx="50" cy="67" r="4" fill="#f43f5e"/>
+            </svg>
+        </div>
+
+        <button class="start-btn" onclick="startGame()">START GAME 🐾</button>
+
+        <div class="kittens-row">
+            <svg class="little-kitten" viewBox="0 0 100 100"><circle cx="50" cy="50" r="30" fill="#f87171"/><path d="M30 30 L20 10 L40 22 Z" fill="#ef4444"/><path d="M70 30 L80 10 L60 22 Z" fill="#ef4444"/><circle cx="40" cy="48" r="4" fill="#fff"/><circle cx="60" cy="48" r="4" fill="#fff"/></svg>
+            <svg class="little-kitten" viewBox="0 0 100 100"><circle cx="50" cy="50" r="30" fill="#fbbf24"/><path d="M30 30 L20 10 L40 22 Z" fill="#f59e0b"/><path d="M70 30 L80 10 L60 22 Z" fill="#f59e0b"/><circle cx="40" cy="48" r="4" fill="#fff"/><circle cx="60" cy="48" r="4" fill="#fff"/></svg>
+            <svg class="little-kitten" viewBox="0 0 100 100"><circle cx="50" cy="50" r="30" fill="#60a5fa"/><path d="M30 30 L20 10 L40 22 Z" fill="#3b82f6"/><path d="M70 30 L80 10 L60 22 Z" fill="#3b82f6"/><circle cx="40" cy="48" r="4" fill="#fff"/><circle cx="60" cy="48" r="4" fill="#fff"/></svg>
+        </div>
+    </div>
+
+    <!-- STEP 2: PUZZLE SCREEN -->
+    <div id="screen-puzzle" class="screen">
+        <div class="header-bar">
+            <h2 class="game-title">✨ MYSTICAL CAT PUZZLE ✨</h2>
+        </div>
+
+        <div class="stats-bar">
+            <div class="stat-item">⏳ TIME: <span id="timer-val" class="stat-val">00:00</span></div>
+            <div class="stat-item">🐾 MOVES: <span id="moves-val" class="stat-val">0</span></div>
+        </div>
+
+        <div class="puzzle-frame">
+            <div class="puzzle-board" id="board"></div>
+        </div>
+
+        <div class="preview-box">
+            <span>Goal:</span>
+            <img class="mini-preview" id="goal-img" src="" alt="Goal">
+            <span style="font-size: 13px; color: #d8b4fe;">Slide adjacent tiles into the empty space!</span>
+        </div>
+
+        <div class="controls-row">
+            <button class="btn btn-shuffle" onclick="shuffleTiles()">🔄 SHUFFLE</button>
+            <button class="btn btn-solve" onclick="autoSolve()">⚡ AUTO-SOLVE</button>
+        </div>
+    </div>
+
+    <!-- STEP 3: PRIZE SCREEN -->
+    <div id="screen-prize" class="screen">
+        <h1 class="prize-title">WELL PLAYED!</h1>
+        <p style="font-size: 18px; font-weight: bold; margin: 0; color: #a15c00;">🎉 PUZZLE COMPLETED! 🎉</p>
+
+        <div class="trophy-container">
+            <div class="cat-in-trophy">
+                <svg viewBox="0 0 100 100" style="width: 100%; height: 100%;">
+                    <rect width="100" height="100" fill="#fef3c7"/>
+                    <circle cx="50" cy="52" r="30" fill="#e8d8c8"/>
+                    <path d="M28 28 L15 12 L36 20 Z" fill="#b09880"/>
+                    <path d="M72 28 L85 12 L64 20 Z" fill="#b09880"/>
+                    <circle cx="38" cy="45" r="5" fill="#1e1b4b"/>
+                    <circle cx="62" cy="45" r="5" fill="#1e1b4b"/>
+                    <circle cx="36" cy="43" r="1.5" fill="#fff"/>
+                    <circle cx="60" cy="43" r="1.5" fill="#fff"/>
+                    <polygon points="50,52 46,48 54,48" fill="#f43f5e"/>
+                    <path d="M46 54 Q50 58 54 54" stroke="#1e1b4b" stroke-width="2" fill="none"/>
+                    <!-- Paw heart -->
+                    <circle cx="43" cy="62" r="7" fill="#fbcfe8"/>
+                    <circle cx="57" cy="62" r="7" fill="#fbcfe8"/>
+                    <circle cx="50" cy="67" r="4" fill="#f43f5e"/>
+                </svg>
+            </div>
+            <!-- Golden Trophy Cup SVG -->
+            <svg class="trophy-svg" viewBox="0 0 100 100">
+                <path d="M25 20 Q12 25 18 45 Q22 55 35 55" fill="none" stroke="#f59e0b" stroke-width="5"/>
+                <path d="M75 20 Q88 25 82 45 Q78 55 65 55" fill="none" stroke="#f59e0b" stroke-width="5"/>
+                <path d="M30 15 L70 15 L66 52 Q62 65 50 65 Q38 65 34 52 Z" fill="#fbbf24" stroke="#d97706" stroke-width="2"/>
+                <path d="M45 65 L55 65 L56 78 L44 78 Z" fill="#d97706"/>
+                <ellipse cx="50" cy="80" rx="20" ry="6" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+                <polygon points="50,28 53,35 60,35 55,40 57,47 50,43 43,47 45,40 40,35 47,35" fill="#fff"/>
+            </svg>
+            <div class="prize-badge">🏆 CHAMPION!</div>
+        </div>
+
+        <div class="stats-summary">
+            <div>⏱️ Time: <span id="summary-time" class="summary-val">0:00</span></div>
+            <div>🐾 Moves: <span id="summary-moves" class="summary-val">0</span></div>
+        </div>
+
+        <button class="replay-btn" onclick="restartGame()">PLAY AGAIN 🔄</button>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
